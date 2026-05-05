@@ -71,3 +71,86 @@ select * from Customers
 select * from Products
 select * from Orders
 select * from Order_Details
+
+1. Display all customer names and cities.
+SELECT customer_name, city
+FROM Customers;
+
+2. Show all products under Electronics category.
+SELECT *
+FROM Products
+WHERE category = 'Electronics';
+
+3. Display orders placed in February 2025.
+SELECT *
+FROM Orders
+WHERE order_date BETWEEN '2025-02-01' AND '2025-02-28';
+
+4. Show customer names along with their order IDs and order dates.
+SELECT c.customer_name, o.order_id, o.order_date
+FROM Customers c
+JOIN Orders o
+ON c.customer_id = o.customer_id;
+
+5. Display product names purchased in each order.
+SELECT od.order_id, p.product_name, od.quantity
+FROM Order_Details od
+JOIN Products p
+ON od.product_id = p.product_id;
+
+6. Show complete order report with customer name, product name, quantity.
+SELECT c.customer_name, o.order_id, p.product_name, od.quantity
+FROM Customers c
+JOIN Orders o ON c.customer_id = o.customer_id
+JOIN Order_Details od ON o.order_id = od.order_id
+JOIN Products p ON od.product_id = p.product_id;
+
+7. Find total number of orders placed by each customer.
+SELECT c.customer_name, COUNT(o.order_id) AS total_orders
+FROM Customers c
+JOIN Orders o ON c.customer_id = o.customer_id
+GROUP BY c.customer_name;
+
+8. Find total quantity sold for each product.
+SELECT p.product_name, SUM(od.quantity) AS total_quantity_sold
+FROM Products p
+JOIN Order_Details od ON p.product_id = od.product_id
+GROUP BY p.product_name;
+
+9. Find total sales amount for each product.
+SELECT p.product_name,
+       SUM(p.price * od.quantity) AS total_sales
+FROM Products p
+JOIN Order_Details od ON p.product_id = od.product_id
+GROUP BY p.product_name;
+
+10. Find total revenue generated from all orders.
+SELECT SUM(p.price * od.quantity) AS total_revenue
+FROM Products p
+JOIN Order_Details od ON p.product_id = od.product_id;
+
+11. Find the highest selling product based on quantity.
+SELECT TOP 1 p.product_name, SUM(od.quantity) AS qty
+FROM Products p
+JOIN Order_Details od ON p.product_id = od.product_id
+GROUP BY p.product_name
+ORDER BY qty DESC;
+
+17. Generate customer purchase summary report.
+SELECT c.customer_name,
+       COUNT(DISTINCT o.order_id) AS total_orders,
+       SUM(od.quantity) AS total_items,
+       SUM(p.price * od.quantity) AS total_amount
+FROM Customers c
+JOIN Orders o ON c.customer_id = o.customer_id
+JOIN Order_Details od ON o.order_id = od.order_id
+JOIN Products p ON od.product_id = p.product_id
+GROUP BY c.customer_name;
+
+18. Monthly sales trend analysis.
+SELECT MONTH(o.order_date) AS sales_month,
+       SUM(p.price * od.quantity) AS monthly_sales
+FROM Orders o
+JOIN Order_Details od ON o.order_id = od.order_id
+JOIN Products p ON od.product_id = p.product_id
+GROUP BY MONTH(o.order_date);
